@@ -1,11 +1,10 @@
 # SmartTrim / POSEIDON
 
 **A twin-pontoon model vessel with an onboard motion sensor, a tank-test dashboard and a browser demo for replaying tests and reviewing computer vision results.**
+
 Built by a team of three for a maritime engineering challenge in November 2026.
 
-**[▶ Live browser demo][(https://ORG.github.io/REPO/](https://smarttrim-poseidon.github.io/smarttrim/))** · [Team contributions](#team-contributions) · [Limitations](#limitations)
-
-<!-- PUBLICATION TODO: replace ORG/REPO, Olga's surname and the profile links before the first push. -->
+**[▶ Live browser demo](https://smarttrim-poseidon.github.io/smarttrim/)** · [Team contributions](#team-contributions) · [Limitations](#limitations)
 
 SmartTrim is a prototype for a tank test. It is not a navigation or safety system.
 
@@ -29,30 +28,50 @@ Requires Python 3.10+ (developed on 3.11).
 git clone https://github.com/smarttrim-poseidon/smarttrim.git
 cd smarttrim
 python -m venv .venv
-# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+```
+
+Activate the virtual environment:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt -r requirements-vision.txt
-# or, for the exact versions the tests were verified with:
-# pip install -r requirements-lock.txt
+```
+
+Alternatively, install the exact versions used for test verification:
+
+```bash
+pip install -r requirements-lock.txt
 ```
 
 | Task | Command |
 |---|---|
-| Browser demo | `python demo/serve.py`, then open <http://127.0.0.1:8765/> |
+| Browser demo | `python demo/serve.py`, then open http://127.0.0.1:8765/ |
 | Dashboard | `streamlit run app.py` (works without an Arduino) |
 | Tests | `python -m pytest` |
 | ArUco detection on a video | `python vision/aruco_check.py --video clip.mp4 --scan` |
 
-The browser demo needs no Python packages. Any static file server works, and it is also deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+The browser demo needs no Python packages. Any static file server works. The hosted version is deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
-**Forks:** to get your own live demo, enable Actions in the fork, then go to *Settings → Pages → Source: GitHub Actions*. All paths are relative, so the demo works under any repository name.
+**Forks:** to deploy your own live demo, enable Actions in the fork, then go to **Settings → Pages → Source: GitHub Actions**. All paths are relative, so the demo works under any repository name.
 
 ## Results in this repository
 
 | Evidence | Status |
 |---|---|
-| Upright, still-water draft and seam freeboard from nominal V5 CAD | Estimates, not measurements |
+| Upright, still-water draft and seam freeboard from nominal V5 CAD | Estimates, not measurements. |
 | MPU6050 recording (`recordings/BENCH_HOME_01_annotated.csv`, 75 s, 50 Hz) | Real data, recorded on a **bench** with the sensor attached to a book. Not on the boat, not in water. Axis signs unverified. |
-| ArUco detection, marker ID 0 | Bench, moving camera: 492/1007 frames (48.9 %). Bench, fixed low camera: 255/910 (28.0 %), or 125/769 (16.3 %) on valid frames only. Water tank: 1532/1767 (86.7 %). These are **detection rates**, not accuracy, pose or stability measures, and the viewpoints differ. |
+| ArUco detection, marker ID 0 | Bench, moving camera: 492/1007 frames (48.9%). Bench, fixed low camera: 255/910 (28.0%), or 125/769 (16.3%) on valid frames only. Water tank: 1532/1767 (86.7%). These are **detection rates**, not accuracy, pose or stability measures, and the viewpoints differ. |
 | Draft-from-photo | Synthetic-image tests, plus one dry bench photo (+0.86 mm against a by-eye reading). **Not validated on real waterline photos.** |
 | Alert explanations | Deterministic and rule-based. An earlier version that used a language model was replaced before submission. |
 
@@ -70,8 +89,6 @@ SmartTrim / POSEIDON is a team project. Each member led one subsystem; integrati
 
 File-level detail is in [CONTRIBUTORS.md](CONTRIBUTORS.md). This repository was assembled from the team's private development repository, so its Git history does not show who wrote what. Some of the original work was merged through combined commits.
 
-<!-- PUBLICATION TODO: add each member's GitHub/LinkedIn link -->
-
 ## Limitations
 
 - Draft and freeboard are upright, constant-waterplane-area CAD estimates. Waves, heel and trim are not modelled. Heel uses an assumed GM.
@@ -82,22 +99,27 @@ File-level detail is in [CONTRIBUTORS.md](CONTRIBUTORS.md). This repository was 
 
 ## Repository layout
 
-```
-app.py, calculations.py, sensor_log.py,      Streamlit dashboard and its modules
-alert_explainer.py, arduino_serial.py
-test_*.py                                    pytest suites for the modules above
-v5_capacity.json                             V5 CAD capacity curve (subset of the V5 verification data)
-arduino/                                     Arduino Nano + MPU6050 sketch
-recordings/                                  Bench MPU6050 recording
-demo/                                        Static browser demo (deployed to GitHub Pages)
-vision/                                      OpenCV tools and tests
-docs/                                        Dashboard documentation
-```
+| File or directory | Contents |
+|---|---|
+| `app.py` | Streamlit tank-test dashboard |
+| `calculations.py` | Calculation functions |
+| `sensor_log.py` | Sensor recording and replay utilities |
+| `alert_explainer.py` | Rule-based alert explanations |
+| `arduino_serial.py` | Arduino serial communication |
+| `test_*.py` | Automated test suites |
+| `v5_capacity.json` | V5 CAD capacity curve, a subset of the V5 verification data |
+| `arduino/` | Arduino Nano + MPU6050 sketch |
+| `recordings/` | Bench MPU6050 recording |
+| `demo/` | Static browser demo deployed to GitHub Pages |
+| `vision/` | OpenCV tools and tests |
+| `docs/` | Dashboard documentation |
 
 ## Licence
 
-**Not yet selected.** Until the team chooses a licence, all rights are reserved by the three contributors. See [LICENSE-PENDING.md](LICENSE-PENDING.md). Third-party components keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**Not yet selected.** Until the team chooses a licence, all rights are reserved by the three contributors. See [LICENSE-PENDING.md](LICENSE-PENDING.md).
+
+Third-party components keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Citation
 
-If you reference this project, use the metadata in [CITATION.cff](CITATION.cff) (GitHub's *Cite this repository* button).
+If you reference this project, use the metadata in [CITATION.cff](CITATION.cff), available through GitHub's **Cite this repository** button.

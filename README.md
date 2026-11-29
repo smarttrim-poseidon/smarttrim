@@ -3,7 +3,7 @@
 **A twin-pontoon model vessel with an onboard motion sensor, a tank-test dashboard and a browser demo for replaying tests and reviewing computer vision results.**
 Built by a team of three for a maritime engineering challenge in November 2026.
 
-**[▶ Live browser demo](https://ORG.github.io/REPO/)** · [Team contributions](#team-contributions) · [Limitations](#limitations)
+**[▶ Live browser demo][(https://ORG.github.io/REPO/](https://smarttrim-poseidon.github.io/smarttrim/))** · [Team contributions](#team-contributions) · [Limitations](#limitations)
 
 <!-- PUBLICATION TODO: replace ORG/REPO, Olga's surname and the profile links before the first push. -->
 

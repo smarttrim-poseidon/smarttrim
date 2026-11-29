@@ -331,10 +331,10 @@ def _rendered_page(tmp_path, query):
                                  f"--user-data-dir={tmp_path / 'profile'}", "--mute-audio",
                                  "--virtual-time-budget=20000", "--dump-dom", url],
                                 capture_output=True, text=True, encoding="utf-8", timeout=120)
-    finally:
+      finally:
         server.shutdown()
         server.server_close()
-       assert result.returncode == 0, (
+    assert result.returncode == 0, (
         f"Browser exited with code {result.returncode}\n"
         f"stderr: {result.stderr}"
     )

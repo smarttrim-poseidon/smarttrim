@@ -27,7 +27,7 @@ Requires Python 3.10+ (developed on 3.11).
 
 ```bash
 git clone https://github.com/smarttrim-poseidon/smarttrim.git
-cd REPO
+cd smarttrim
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt -r requirements-vision.txt

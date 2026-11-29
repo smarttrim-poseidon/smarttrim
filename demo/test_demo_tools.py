@@ -334,6 +334,13 @@ def _rendered_page(tmp_path, query):
     finally:
         server.shutdown()
         server.server_close()
+       assert result.returncode == 0, (
+        f"Browser exited with code {result.returncode}\n"
+        f"stderr: {result.stderr}"
+    )
+    assert result.stdout.strip(), (
+        f"Browser returned an empty page\nstderr: {result.stderr}"
+    )
     return result.stdout
 
 

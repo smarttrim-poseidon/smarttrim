@@ -1,4 +1,4 @@
-   """Tests for the Test Replay demo's Python tools (media preparation and sample data)."""
+"""Tests for the Test Replay demo's Python tools (media preparation and sample data)."""
 import csv
 import hashlib
 import json

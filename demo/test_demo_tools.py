@@ -309,7 +309,7 @@ def _find_browser():
     import shutil
     for path in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                  r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                 shutil.which("chromium"), shutil.which("google-chrome"), shutil.which("chrome")):
+                shutil.which("google-chrome"), shutil.which("chrome"), shutil.which("chromium")):
         if path and Path(path).exists():
             return path
     return None
